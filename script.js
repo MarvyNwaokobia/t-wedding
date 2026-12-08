@@ -273,4 +273,125 @@
     const next = W.dares[dare++ % W.dares.length];
     setTimeout(() => (face.textContent = next), still ? 0 : 250); // swap while edge-on
   });
+
+  /* ---------- Pages that slide over one another ---------- */
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (n) => Math.min(1, Math.max(0, n));
+  const pages = [...document.querySelectorAll(".page")];
+  const cue = $(".scroll-cue");
+  let starts = [];
+  let heights = [];
+  let screen = innerHeight;
+  let length = 1;
+
+  const dots = pages.map((page, i) => {
+    page.style.zIndex = i + 1;
+    const dot = el("button");
+    dot.type = "button";
+    dot.append(el("span", "", page.dataset.label), el("i"));
+    dot.addEventListener("click", () => scrollTo(0, starts[i]));
+    $("#dots").append(dot);
+    return dot;
+  });
+
+  // A page taller than the screen scrolls through fully before it sticks
+  const dwellOf = (i) => Number(pages[i].dataset.dwell || 0) * screen;
+  const layout = () => {
+    screen = innerHeight;
+    heights = pages.map((page) => page.offsetHeight);
+    let y = 0;
+    starts = pages.map((page, i) => {
+      const start = y;
+      page.style.top = `${Math.min(0, screen - heights[i])}px`;
+      page.style.marginBottom = `${dwellOf(i)}px`;
+      page.style.transformOrigin = `50% ${Math.max(0, heights[i] - screen) + screen / 2}px`;
+      y += heights[i] + dwellOf(i);
+      return start;
+    });
+    length = Math.max(1, y - screen);
+  };
+
+  // 0 → 1 while a page arrives and stays on screen
+  const travel = (page, lead) => {
+    const i = pages.indexOf(page);
+    const from = starts[i] - screen * lead;
+    const to = starts[i] + Math.max(0, heights[i] - screen) + dwellOf(i) * 0.8;
+    return clamp((scrollY - from) / (to - from));
+  };
+
+  /* ---------- Everything that moves as you scroll ---------- */
+  let queued = false;
+  const drifters = [...document.querySelectorAll("[data-speed]")];
+  const timelines = [...document.querySelectorAll(".timeline")];
+  const roads = [...document.querySelectorAll(".road")];
+  const sprigs = [...document.querySelectorAll(".sprig")];
+  const onScroll = () => {
+    queued = false;
+    $("#progress").style.transform = `scaleX(${clamp(scrollY / length)})`;
+
+    let current = 0;
+    pages.forEach((page, i) => {
+      // how far the following page has slid over this one
+      const top = i + 1 < pages.length ? starts[i + 1] - scrollY : screen;
+      const covered = Math.round(clamp((screen - top) / screen) * 500) / 500;
+      if (top < screen * 0.5) current = i + 1;
+      if (page.covered === covered) return;
+      page.covered = covered;
+      page.style.visibility = covered === 1 ? "hidden" : "";
+      page.style.transform = still || !covered ? "" : `scale(${1 - covered * 0.07})`;
+      page.style.filter = still || !covered ? "" : `brightness(${1 - covered * 0.5})`;
+    });
+    dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === current)));
+    $("#dots").classList.toggle("on-dark", pages[current].matches(".hero, .story, .duo, .closing, .part.evening"));
+
+    timelines.forEach((list) => list.style.setProperty("--p", travel(list.closest(".page"), 0.4).toFixed(3)));
+    if (still) return;
+
+    // the car drives as you scroll
+    roads.forEach((road) => road.style.setProperty("--p", travel(road, 0.4).toFixed(3)));
+
+    // the welcome words light up one by one
+    const lit = travel($(".welcome"), 0.6) * words.length;
+    words.forEach((word, i) => (word.style.opacity = i < lit ? 1 : 0.15));
+
+    // photos float at different speeds
+    drifters.forEach((node) => {
+      const off = (0.5 - travel($(".moments"), 1)) * 500;
+      node.style.translate = innerWidth >= 820 ? `0 ${(off * node.dataset.speed).toFixed(1)}px` : "";
+    });
+
+    // the flowers part as the next page comes up
+    const gone = clamp(scrollY / screen);
+    cue.style.opacity = clamp(1 - gone * 8);
+    sprigs.forEach((sprig) => {
+      const x = sprig.matches(".tl, .bl") ? -1 : 1;
+      const y = sprig.matches(".tl, .tr") ? -1 : 1;
+      sprig.style.translate = `${x * gone * 120}px ${y * gone * 90}px`;
+    });
+  };
+  const schedule = () => {
+    if (!queued) requestAnimationFrame(onScroll);
+    queued = true;
+  };
+  const relayout = () => {
+    layout();
+    schedule();
+  };
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", relayout);
+  const sizes = new ResizeObserver(relayout);
+  pages.forEach((page) => sizes.observe(page));
+  layout();
+  onScroll();
+
+  cue.addEventListener("click", (event) => {
+    event.preventDefault();
+    scrollTo(0, starts[pages.indexOf($(".part"))]);
+  });
+
+  // keyboard users: bring a covered page back when something in it gets focus
+  $("#main").addEventListener("focusin", (event) => {
+    const i = pages.findIndex((page) => page.contains(event.target));
+    if (pages[i]?.covered > 0.5) scrollTo(0, starts[i]);
+  });
 })();
