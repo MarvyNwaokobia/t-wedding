@@ -451,4 +451,37 @@
       petals();
     }, still ? 0 : 1600);
   }, { once: true });
+
+  /* ---------- Send love ---------- */
+  $("#love").addEventListener("click", (event) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    for (let i = 0; i < 14; i++) {
+      const heart = el("span", "burst", "♥");
+      heart.style.left = `${box.left + box.width / 2}px`;
+      heart.style.top = `${box.top}px`;
+      heart.style.fontSize = `${14 + Math.random() * 22}px`;
+      heart.style.setProperty("--x", `${Math.random() * 220 - 110}px`);
+      heart.style.setProperty("--y", `${-60 - Math.random() * 200}px`);
+      document.body.append(heart);
+      setTimeout(() => heart.remove(), 1500);
+    }
+  });
+
+  /* ---------- Calendar ---------- */
+  $("#calendar").addEventListener("click", () => {
+    const stamp = (ms) => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, "");
+    const place = `${W.parts[0].venue}, ${W.parts[0].address}`.replace(/([,;\\])/g, "\\$1");
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding//EN", "BEGIN:VEVENT",
+      `UID:${W.date}@wedding`, `DTSTAMP:${stamp(Date.now())}`,
+      `DTSTART:${stamp(firstStart)}`, `DTEND:${stamp(lastEnd)}`,
+      `SUMMARY:${names}'s Wedding`, `LOCATION:${place}`,
+      "END:VEVENT", "END:VCALENDAR",
+    ].join("\r\n");
+    const link = el("a");
+    link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    link.download = "wedding.ics";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
 })();
