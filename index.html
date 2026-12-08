@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Our Wedding · Order of Activities</title>
+
+  <!-- What people see when the link is shared on WhatsApp etc. -->
+  <meta name="description" content="You're invited to celebrate with us. Open to see the order of activities.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Our Wedding 💍 Order of Activities">
+  <meta property="og:description" content="You're invited to celebrate with us. Tap to open.">
+  <meta name="theme-color" content="#0b2f26">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <noscript><p class="noscript">Please turn on JavaScript to see our order of activities.</p></noscript>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Sealed envelope -->
+  <div class="cover" id="cover">
+    <p class="cover-kicker">You're invited</p>
+    <button class="envelope" id="open" type="button" aria-label="Open your invitation">
+      <span class="env-back"></span>
+      <span class="env-letter"><span class="script" data-names></span></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="seal" data-monogram></span>
+    </button>
+    <p class="cover-hint">Tap the seal to open</p>
+  </div>
+
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <main id="main">
+    <header class="hero page" data-label="Welcome">
+      <div class="frame" aria-hidden="true"></div>
+      <svg class="sprig tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <svg class="sprig tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <svg class="sprig bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <svg class="sprig br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+      <div class="hero-inner" id="heroInner">
+        <p class="eyebrow">The wedding of</p>
+        <div class="arch"><img id="heroPhoto" alt=""></div>
+        <h1 class="names" id="names">
+          <span data-bride></span> <span class="amp">&amp;</span> <span data-groom></span>
+        </h1>
+        <blockquote class="verse">
+          <p data-verse></p>
+          <cite data-source></cite>
+        </blockquote>
+        <p class="when"><span data-date></span><i aria-hidden="true">✦</i><span data-time></span></p>
+        <div class="countdown" id="countdown" aria-live="off"></div>
+      </div>
+
+      <a class="scroll-cue" href="#programme">
+        <span>Order of the day</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </header>
+
+    <section class="welcome page" data-label="Hello" data-mark="Joy" data-dwell="0.35">
+      <p id="welcome"></p>
+    </section>
+
+    <section class="story page" data-label="Our story" data-mark="Love" data-dwell="0.2">
+      <h2 class="script title" data-anim="write">Our Love Story</h2>
+      <div class="chapters" id="story"></div>
+    </section>
+
+    <section class="moments page" data-label="Moments" data-mark="Moments" data-dwell="0.2" aria-label="Photos">
+      <div class="collage" id="collage"></div>
+    </section>
+
+    <!-- The order of activities pages are added here by script.js -->
+
+    <div class="duo page" data-label="Dress &amp; fun">
+      <section class="dress">
+        <h2 class="script title" data-anim="write">Dress Code</h2>
+        <p data-dressnote></p>
+        <ul class="swatches" id="swatches"></ul>
+      </section>
+      <section class="game">
+        <h2 class="script title" data-anim="write">A Little Game</h2>
+        <p>Tap the deck and do what the card says.</p>
+        <button class="deck" id="deck" type="button">
+          <span></span><span></span>
+          <span class="face" id="face" aria-live="polite">Tap me ♡</span>
+        </button>
+      </section>
+    </div>
+
+    <footer class="closing page" data-label="With love">
+      <h2 class="script title" data-anim="write">With all our love</h2>
+      <p>Thank you for being part of our story.</p>
+      <button class="love" id="love" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>
+        <span>Send love</span>
+      </button>
+      <p><button class="link" id="calendar" type="button">Save the date to your calendar</button></p>
+      <p class="signature script" data-names></p>
+    </footer>
+  </main>
+
+  <nav class="dots" id="dots" aria-label="Pages"></nav>
+
+  <script src="details.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
