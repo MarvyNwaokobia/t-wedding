@@ -130,4 +130,54 @@
     item.append(dot, el("span", "", colour.name));
     $("#swatches").append(item);
   });
+
+  /* ---------- Countdown + "happening now" ---------- */
+  const firstStart = Math.min(...rows.map((r) => r.start));
+  const lastEnd = Math.max(...rows.map((r) => r.start)) + 60 * 60 * 1000;
+
+  const tick = () => {
+    const t = now();
+    const box = $("#countdown");
+    const left = firstStart - t;
+
+    if (left > 0) {
+      const units = [
+        ["days", left / 864e5],
+        ["hours", (left / 36e5) % 24],
+        ["mins", (left / 6e4) % 60],
+        ["secs", (left / 1e3) % 60],
+      ];
+      if (box.children.length !== units.length) {
+        box.replaceChildren(...units.map(([label]) => {
+          const unit = el("div");
+          unit.append(el("b"), el("span", "", label));
+          return unit;
+        }));
+      }
+      units.forEach(([, value], i) => {
+        const digit = box.children[i].firstChild;
+        const text = String(Math.floor(value)).padStart(2, "0");
+        if (digit.textContent === text) return;
+        digit.textContent = text;
+        digit.classList.remove("flip");
+        void digit.offsetWidth; // restart the animation
+        digit.classList.add("flip");
+      });
+    } else {
+      box.replaceChildren(el("p", "", t < lastEnd ? "Today is the day! 💕" : "Happily ever after 💕"));
+    }
+
+    // The current item is the latest one that has started
+    const current = t < lastEnd ? rows.filter((r) => r.start <= t).pop() : undefined;
+    rows.forEach((r) => {
+      const isNow = r === current;
+      r.row.classList.toggle("now", isNow);
+      r.row.classList.toggle("done", r.start <= t && !isNow);
+      const badge = r.time.parentNode.querySelector(".badge");
+      if (isNow && !badge) r.time.after(el("span", "badge", "Now"));
+      if (!isNow && badge) badge.remove();
+    });
+  };
+  tick();
+  setInterval(tick, 1000);
 })();
