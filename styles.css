@@ -279,3 +279,64 @@ section.part { padding-block: 2rem; }
 .car i:nth-of-type(3) { animation-delay: 1.2s; }
 .road-caption { position: absolute; top: 40%; left: 1rem; right: 1rem; translate: 0 -100%; font: italic 600 clamp(2rem, 5vw, 4rem)/1.2 var(--serif); color: var(--emerald); }
 
+/* ---------- Dress code + game ---------- */
+.duo { display: grid; align-content: center; background: radial-gradient(ellipse at 50% 100%, #1a5444, #08251e 70%); color: var(--ivory); }
+.duo .title, .closing .title { color: var(--gold-light); }
+@media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; } .dress { border-right: 1px solid rgba(201, 164, 92, .35); } }
+.swatches { list-style: none; display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 1.75rem 3rem; margin-top: 2.5rem; }
+.swatches i { display: block; width: 104px; height: 104px; margin: 0 auto .5rem; border-radius: 50%; border: 3px solid var(--gold); outline: 1px solid rgba(201, 164, 92, .5); outline-offset: 5px; transition: scale .25s; }
+.swatches i:hover { scale: 1.1; }
+.deck { position: relative; display: block; width: min(66vw, 250px); aspect-ratio: 5 / 7; margin: 2.5rem auto 0; perspective: 900px; }
+.deck span { position: absolute; inset: 0; border-radius: 20px; background: var(--sage); box-shadow: 0 14px 30px rgba(0, 0, 0, .3); }
+.deck span:nth-child(1) { transform: rotate(-8deg); }
+.deck span:nth-child(2) { transform: rotate(6deg); background: var(--gold); }
+.deck .face { display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: var(--paper); color: var(--emerald); font: italic 600 1.75rem/1.35 var(--serif); outline: 1px solid var(--gold); outline-offset: -10px; }
+.deck .face.turn { animation: turn .5s ease; }
+
+/* ---------- Closing ---------- */
+.closing { align-items: center; background: #061b15; color: var(--ivory); border-top: 3px solid var(--gold); padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+.love { display: inline-flex; align-items: center; gap: .6rem; margin: 2rem 0 1.25rem; padding: .95rem 2.4rem; border-radius: 99px; background: linear-gradient(90deg, #b8913f, var(--gold-light)); color: var(--emerald); font-weight: 500; transition: transform .15s; }
+.love:active { transform: scale(.95); }
+.love svg { width: 20px; fill: currentColor; }
+.link { text-decoration: underline; text-underline-offset: 5px; font-size: .95rem; color: var(--gold-light); }
+.signature { font-size: 2.6rem; color: var(--gold); margin-top: 2.5rem; }
+
+/* ---------- Motion ---------- */
+.petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+.petal { position: absolute; top: -20px; width: 12px; height: 15px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); border-radius: 80% 0 70% 50%; opacity: .65; animation: fall linear infinite; }
+.confetti { position: absolute; left: 50%; top: 62%; width: 9px; height: 14px; opacity: 0; animation: confetti 2.6s cubic-bezier(.15, .7, .4, 1); }
+.burst { position: fixed; z-index: 15; pointer-events: none; color: var(--gold); animation: burst 1.4s ease-out forwards; }
+
+.js [data-anim] { transition: opacity .9s ease var(--d, 0s), transform .9s cubic-bezier(.2, .9, .3, 1) var(--d, 0s), clip-path 1.5s ease; }
+.js [data-anim="up"]:not(.in) { opacity: 0; transform: translateY(60px); }
+.js [data-anim="left"]:not(.in) { opacity: 0; transform: translateX(-90px) rotate(-4deg); }
+.js [data-anim="right"]:not(.in) { opacity: 0; transform: translateX(90px) rotate(4deg); }
+.js [data-anim="zoom"]:not(.in) { opacity: 0; transform: scale(.4) rotate(-12deg); }
+.js [data-anim="write"] { clip-path: inset(-20% -10% -20% -10%); }
+.js [data-anim="write"]:not(.in) { opacity: 0; clip-path: inset(-20% 95% -20% -10%); }
+
+@keyframes breathe { 50% { opacity: .4; } }
+@keyframes float { 50% { transform: translateY(-9px); } }
+@keyframes nudge { 50% { transform: translateY(5px); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(201, 164, 92, .6); } 100% { box-shadow: 0 0 0 16px rgba(201, 164, 92, 0); } }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+@keyframes lift { from { transform: translateY(24px); opacity: 0; } }
+@keyframes write { from { clip-path: inset(-30% 100% -30% -15%); } to { clip-path: inset(-30% -15% -30% -15%); } }
+@keyframes flip { from { transform: rotateX(-90deg); } }
+@keyframes drift { to { transform: translateX(110vw); } }
+@keyframes trail { 20% { opacity: 1; } 100% { transform: translate(-60px, -60px); opacity: 0; } }
+@keyframes turn { 50% { transform: rotateY(90deg) scale(1.05); } }
+@keyframes fall { to { transform: translate(var(--drift), 108vh) rotate(540deg); } }
+@keyframes burst { to { transform: translate(var(--x), var(--y)) scale(1.6); opacity: 0; } }
+@keyframes confetti {
+  0% { opacity: 1; transform: translate(0, 0); }
+  45% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+  100% { opacity: 0; transform: translate(var(--x), 35vh) rotate(var(--r)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-anim] { opacity: 1; transform: none; clip-path: none; }
+  .petals, .burst, .car i { display: none; }
+}
