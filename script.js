@@ -233,4 +233,44 @@
   fitNames();
   document.fonts.ready.then(fitNames);
   addEventListener("resize", fitNames);
+
+  /* ---------- Love story + collage ---------- */
+  W.story.forEach((chapter, i) => {
+    const card = el("article", "chapter");
+    card.dataset.anim = ["left", "up", "right"][i % 3];
+    card.style.setProperty("--d", `${(i % 3) * 0.12}s`);
+    card.append(el("b", "", ["I", "II", "III", "IV", "V"][i]), el("small", "", chapter.when), el("h3", "script", chapter.title), el("p", "", chapter.text));
+    $("#story").append(card);
+  });
+
+  const speeds = [0.07, -0.05, 0.11, -0.08];
+  W.collage.forEach((photo, i) => {
+    const shot = el("div", "shot"); // tilt lives here, motion on the layers inside
+    const drift = el("div");
+    drift.dataset.speed = speeds[i % speeds.length];
+    const figure = el("figure");
+    figure.dataset.anim = "up";
+    figure.style.setProperty("--d", `${i * 0.12}s`);
+    const img = el("img");
+    img.src = photo.src;
+    img.alt = photo.caption;
+    figure.append(img, el("figcaption", "", photo.caption));
+    drift.append(figure);
+    shot.append(drift);
+    $("#collage").append(shot);
+  });
+
+  const words = W.welcome.split(" ").map((word) => el("span", "", `${word} `));
+  $("#welcome").append(...words);
+
+  /* ---------- Card game ---------- */
+  let dare = Math.floor(Math.random() * W.dares.length);
+  $("#deck").addEventListener("click", () => {
+    const face = $("#face");
+    face.classList.remove("turn");
+    void face.offsetWidth;
+    face.classList.add("turn");
+    const next = W.dares[dare++ % W.dares.length];
+    setTimeout(() => (face.textContent = next), still ? 0 : 250); // swap while edge-on
+  });
 })();
