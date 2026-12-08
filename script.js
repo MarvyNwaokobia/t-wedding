@@ -180,4 +180,57 @@
   };
   tick();
   setInterval(tick, 1000);
+
+  /* ---------- Flowers ---------- */
+  const sprig = (svg) => {
+    const ns = "http://www.w3.org/2000/svg";
+    const add = (tag, attrs) => {
+      const node = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+      svg.append(node);
+    };
+    let i = 0;
+    const leaf = (x, y, angle, size) =>
+      add("path", {
+        d: `M0 0Q${size / 2} ${-size / 2.6} ${size} 0Q${size / 2} ${size / 2.6} 0 0`,
+        transform: `translate(${x} ${y}) rotate(${angle})`,
+        fill: i++ % 2 ? "#c9a45c" : "#8fa87c", opacity: ".85",
+      });
+    const flower = (x, y, r, colour) => {
+      for (let i = 0; i < 5; i++) {
+        add("ellipse", {
+          cx: x, cy: y - r * 0.62, rx: r * 0.48, ry: r * 0.65,
+          transform: `rotate(${i * 72} ${x} ${y})`, fill: colour, opacity: ".85",
+        });
+      }
+      add("circle", { cx: x, cy: y, r: r * 0.28, fill: "#c9a45c" });
+    };
+
+    add("path", { d: "M4 180Q10 40 180 8M20 100Q60 70 78 80M90 30Q110 55 135 58", fill: "none", stroke: "#c9a45c", "stroke-width": "1.5" });
+    [[8, 150, 40], [7, 140, 150], [14, 112, -10], [30, 70, 100], [42, 56, -25], [70, 36, 75],
+     [105, 22, -45], [118, 19, 45], [150, 12, 25], [176, 8, -10], [75, 79, 30], [58, 74, -70],
+     [135, 58, 15], [112, 52, 95]].forEach(([x, y, a]) => leaf(x, y, a, 24));
+    flower(38, 38, 24, "#f8f4ea");
+    flower(76, 22, 14, "#ecd9a8");
+    flower(18, 76, 16, "#ecd9a8");
+    flower(10, 182, 7, "#f8f4ea");
+    flower(184, 8, 8, "#ecd9a8");
+    flower(80, 82, 9, "#f8f4ea");
+  };
+  document.querySelectorAll(".sprig").forEach(sprig);
+
+  /* ---------- Hero photo ---------- */
+  $("#heroPhoto").src = W.heroPhoto;
+
+  // Names always fit on one line, however long they are
+  const title = $("#names");
+  const fitNames = () => {
+    title.style.fontSize = "100px";
+    const room = Math.min(title.parentNode.clientWidth * 0.94, 1000);
+    const size = Math.min((100 * room) / title.scrollWidth, innerHeight * 0.17, 170);
+    title.style.fontSize = `${size}px`;
+  };
+  fitNames();
+  document.fonts.ready.then(fitNames);
+  addEventListener("resize", fitNames);
 })();
