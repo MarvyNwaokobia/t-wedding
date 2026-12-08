@@ -82,6 +82,17 @@
 
     <!-- The order of activities pages are added here by script.js -->
 
+    <section class="share page" data-label="Share" data-mark="Smile" data-dwell="0.2">
+      <h2 class="script title" data-anim="write">Share Your Pictures</h2>
+      <p>Caught a beautiful moment? Send it to us.</p>
+      <div class="send" data-anim="up">
+        <input id="guest" type="text" maxlength="40" placeholder="Your name (optional)" aria-label="Your name">
+        <label class="upload"><input id="pick" type="file" accept="image/*" multiple><span>📷 Add pictures</span></label>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <div class="album" id="album" hidden></div>
+    </section>
+
     <div class="duo page" data-label="Dress &amp; fun">
       <section class="dress">
         <h2 class="script title" data-anim="write">Dress Code</h2>
@@ -110,9 +121,12 @@
     </footer>
   </main>
 
+  <dialog class="viewer" id="viewer"><img alt=""><p class="script"></p></dialog>
+
   <nav class="dots" id="dots" aria-label="Pages"></nav>
 
   <script src="details.js"></script>
   <script src="script.js"></script>
+  <script src="upload.js"></script>
 </body>
 </html>

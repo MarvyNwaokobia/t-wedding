@@ -117,8 +117,8 @@
     });
     list.append(el("li", "traveller", "♥"));
     block.append(list);
-    if (i > 0) $(".duo").before(road(W.parts[i - 1], part));
-    $(".duo").before(block);
+    if (i > 0) $(".share").before(road(W.parts[i - 1], part));
+    $(".share").before(block);
   });
 
   W.dressCode.colours.forEach((colour, i) => {

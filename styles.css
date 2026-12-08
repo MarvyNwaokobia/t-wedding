@@ -279,6 +279,29 @@ section.part { padding-block: 2rem; }
 .car i:nth-of-type(3) { animation-delay: 1.2s; }
 .road-caption { position: absolute; top: 40%; left: 1rem; right: 1rem; translate: 0 -100%; font: italic 600 clamp(2rem, 5vw, 4rem)/1.2 var(--serif); color: var(--emerald); }
 
+/* ---------- Guest pictures ---------- */
+.share { align-items: center; background: linear-gradient(170deg, #f3e8c9, #e6d3a1); color: var(--emerald-2); }
+.send { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 1.8rem; }
+.send input[type="text"] { width: min(80vw, 18rem); padding: .85rem 1.4rem; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--gold); border-radius: 99px; }
+.upload { position: relative; display: inline-flex; align-items: center; padding: .85rem 2rem; border-radius: 99px; background: var(--emerald); color: var(--gold-light); font-weight: 500; cursor: pointer; }
+.upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upload:focus-within { outline: 2px solid var(--gold); outline-offset: 4px; }
+.upload:has(input:disabled) { opacity: .6; }
+.status { min-height: 1.6em; margin-top: 1rem; font-weight: 400; }
+.album {
+  align-self: stretch; display: grid; grid-auto-flow: column;
+  grid-auto-columns: clamp(130px, 15vw, 200px); justify-content: safe center; gap: .8rem;
+  overflow-x: auto; margin-top: 1rem; padding: .5rem;
+}
+.album[hidden] { display: none; }
+.album:has(button:nth-child(5)) { grid-template-rows: repeat(2, auto); } /* two rows once there are many */
+.album button { padding: .4rem; background: #fff; box-shadow: 0 8px 18px rgba(11, 47, 38, .18); }
+.album img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.viewer { margin: auto; border: 0; padding: .7rem; background: #fff; text-align: center; max-width: 94vw; }
+.viewer::backdrop { background: rgba(3, 18, 14, .9); }
+.viewer img { display: block; max-width: 100%; max-height: 80svh; }
+.viewer p { font-size: 1.8rem; color: var(--emerald-2); }
+
 /* ---------- Dress code + game ---------- */
 .duo { display: grid; align-content: center; background: radial-gradient(ellipse at 50% 100%, #1a5444, #08251e 70%); color: var(--ivory); }
 .duo .title, .closing .title { color: var(--gold-light); }
