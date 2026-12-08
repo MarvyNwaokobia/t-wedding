@@ -75,3 +75,58 @@ a { color: inherit; }
 .opening .env-letter { transform: translateY(-55%); }
 .opening .cover-hint { visibility: hidden; }
 
+/* ---------- Hero ---------- */
+.hero {
+  flex-direction: row; align-items: center; text-align: center;
+  padding: 2.5rem 1.5rem 5.5rem; color: var(--ivory);
+  background: radial-gradient(ellipse at 50% 40%, #1a5444, var(--emerald) 62%, #071f19);
+}
+.frame { position: absolute; inset: 14px; border: 1px solid rgba(201, 164, 92, .55); pointer-events: none; }
+.frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(201, 164, 92, .22); }
+.hero-inner { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.sprig { position: absolute; width: clamp(120px, 26vw, 380px); aspect-ratio: 1; pointer-events: none; }
+.sprig.tl { top: -6px; left: -6px; }
+.sprig.tr { top: -6px; right: -6px; scale: -1 1; }
+.sprig.bl { bottom: -6px; left: -6px; scale: 1 -1; }
+.sprig.br { bottom: -6px; right: -6px; scale: -1 -1; }
+.eyebrow { font-size: .75rem; letter-spacing: .45em; text-transform: uppercase; color: var(--gold-light); }
+.arch { width: min(44vw, 240px, 24svh); aspect-ratio: 4 / 5; margin-top: 1.2rem; }
+.arch img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  border-radius: 999px 999px 10px 10px; border: 3px solid var(--gold);
+  outline: 1px solid rgba(201, 164, 92, .6); outline-offset: 7px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
+}
+.names {
+  margin-top: .8rem; white-space: nowrap; width: max-content; padding: 0 .1em;
+  font: 400 6rem/1.25 var(--script); color: var(--gold-light);
+}
+.names span { display: inline-block; }
+.names .amp { font: italic 500 .55em var(--serif); color: var(--gold); margin: 0 .05em; }
+.verse p { font: italic 500 clamp(1.25rem, 2.4vw, 1.9rem)/1.4 var(--serif); }
+.verse cite { display: block; margin-top: .3rem; font-style: normal; font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+.when {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem 1rem;
+  margin-top: 1.4rem; padding: .55rem 1.6rem;
+  border-block: 1px solid rgba(201, 164, 92, .55); font: 600 clamp(1.15rem, 2vw, 1.5rem) var(--serif);
+}
+.when i { font-style: normal; color: var(--gold); font-size: .8em; }
+.countdown { display: flex; justify-content: center; gap: .7rem; margin-top: 1.4rem; min-height: 4.4rem; }
+.countdown div { width: 4.6rem; padding: .5rem 0; border: 1px solid rgba(201, 164, 92, .6); border-radius: 40px 40px 8px 8px; background: rgba(255, 253, 247, .06); }
+.countdown b { display: block; font: 600 1.65rem/1.2 var(--serif); color: var(--gold-light); font-variant-numeric: lining-nums tabular-nums; }
+.countdown span { font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; }
+.countdown p { font: italic 500 1.7rem var(--serif); color: var(--gold-light); align-self: center; }
+.countdown b.flip { animation: flip .5s ease; }
+.scroll-cue {
+  position: absolute; z-index: 1; bottom: 1.6rem; left: 50%; translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; white-space: nowrap;
+  text-decoration: none; font-size: .66rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-light);
+}
+.scroll-cue svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; animation: nudge 1.8s ease-in-out infinite; }
+.opened .arch { animation: pop 1s cubic-bezier(.2, 1.4, .4, 1) both; }
+.opened .names span { animation: write 1.3s .5s ease both; }
+.opened .names .amp { animation-delay: 1.3s; }
+.opened .names span:last-child { animation-delay: 1.7s; }
+.opened .verse { animation: lift 1s 2.5s ease both; }
+.opened .when { animation: lift 1s 2.9s ease both; }
+
