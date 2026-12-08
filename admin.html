@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Approve guest pictures</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2rem 1rem; background: #0b2f26; color: #f8f4ea; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+    h1 { color: #ecd9a8; font-weight: 500; }
+    h2 { margin-top: 2.5rem; font-weight: 500; }
+    input, button { font: inherit; padding: .6rem 1rem; border-radius: 99px; border: 1px solid #c9a45c; }
+    button { cursor: pointer; background: #ecd9a8; color: #0b2f26; }
+    button.no { background: transparent; color: #ecd9a8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; max-width: 70rem; margin: 1rem auto; }
+    figure { margin: 0; padding: .6rem; border-radius: 14px; background: #14463a; }
+    img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #061b15; }
+    figcaption { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: .5rem; }
+    figcaption span { width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>Guest pictures</h1>
+  <form id="login">
+    <input id="code" type="password" placeholder="Passcode" autocomplete="current-password" required aria-label="Passcode">
+    <button>Open</button>
+  </form>
+  <p id="message" role="status"></p>
+  <div id="panel" hidden>
+    <h2>Waiting for you</h2>
+    <div class="grid" id="pending"></div>
+    <h2>On the site</h2>
+    <div class="grid" id="approved"></div>
+    <button type="button" id="refresh">Refresh</button>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
