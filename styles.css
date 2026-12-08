@@ -166,3 +166,41 @@ body:not(.opened) .dots { opacity: 0; visibility: hidden; }
 .welcome p { max-width: 62rem; margin: 0 auto; font: italic 500 clamp(1.8rem, 4.2vw, 3.4rem)/1.45 var(--serif); color: var(--emerald-2); }
 .welcome span { transition: opacity .35s; }
 
+/* ---------- Love story ---------- */
+.story { background: radial-gradient(ellipse at 50% 0, #1a5444, var(--emerald) 70%); color: var(--ivory); }
+.story > .title { color: var(--gold-light); }
+.chapter { color: var(--ink); }
+.chapters { display: grid; gap: 1.5rem; width: 100%; max-width: 76rem; margin: 1rem auto 0; }
+.chapter {
+  padding: 2.5rem 1.75rem 2.25rem; border-radius: 999px 999px 18px 18px;
+  background: var(--paper); border: 1px solid var(--gold);
+  outline: 1px solid rgba(201, 164, 92, .4); outline-offset: -8px;
+  box-shadow: 0 20px 40px rgba(11, 47, 38, .1);
+}
+.chapter b { display: block; font: italic 500 4rem/1.2 var(--serif); color: var(--gold); }
+.chapter small { font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+.chapter h3 { font-size: 2.5rem; color: var(--emerald-2); line-height: 1.4; }
+.chapter p { max-width: 20rem; margin: 0 auto; }
+.chapter:nth-child(2) { background: linear-gradient(160deg, #f4e6bb, #d9bb74); }
+.chapter:nth-child(2) b { color: var(--emerald-2); }
+@media (min-width: 820px) {
+  .chapters { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; align-items: start; }
+  .chapter { padding-block: 3rem 2.5rem; }
+  .chapter:nth-child(2) { margin-top: 3rem; }
+}
+
+/* ---------- Collage ---------- */
+.moments { background: linear-gradient(170deg, #f3e8c9, #e6d3a1); color: var(--emerald-2); }
+.collage { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; width: 100%; max-width: 80rem; margin: 0 auto; }
+.collage figure { background: #fff; padding: .6rem .6rem .2rem; box-shadow: 0 16px 34px rgba(11, 47, 38, .16); }
+.collage img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.collage figcaption { font: 400 clamp(1.3rem, 2.2vw, 1.8rem) var(--script); color: var(--emerald-2); }
+.collage .shot:nth-child(even) { margin-top: 2.5rem; }
+@media (min-width: 820px) {
+  .collage { grid-template-columns: 1.2fr .9fr 1.05fr .95fr; gap: 2.25rem; align-items: start; }
+  .collage .shot:nth-child(1) { rotate: -3deg; }
+  .collage .shot:nth-child(2) { rotate: 2deg; margin-top: 7rem; }
+  .collage .shot:nth-child(3) { rotate: -1.5deg; margin-top: 1.5rem; }
+  .collage .shot:nth-child(4) { rotate: 3deg; margin-top: 9rem; }
+}
+
