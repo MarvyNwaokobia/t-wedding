@@ -130,3 +130,39 @@ a { color: inherit; }
 .opened .verse { animation: lift 1s 2.5s ease both; }
 .opened .when { animation: lift 1s 2.9s ease both; }
 
+/* ---------- Sections ---------- */
+section, .closing { position: relative; padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.25rem, 6vw, 5rem); text-align: center; }
+
+/* ---------- Pages that slide over one another ---------- */
+.page {
+  position: sticky; top: 0; overflow: clip; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.page ~ .page { border-radius: 36px 36px 0 0; box-shadow: 0 -20px 50px rgba(3, 18, 14, .35); }
+.page[data-mark]::before {
+  content: attr(data-mark); position: absolute; z-index: -1; left: 50%; bottom: -.28em; translate: -50% 0;
+  font: 400 clamp(9rem, 30vw, 28rem)/1 var(--script); white-space: nowrap; color: currentColor; opacity: .05; pointer-events: none;
+}
+
+.dots { position: fixed; right: 4px; top: 50%; translate: 0 -50%; z-index: 16; display: flex; flex-direction: column; align-items: flex-end; color: var(--emerald); transition: opacity .6s, color .3s; }
+.dots.on-dark { color: var(--gold-light); }
+body:not(.opened) .dots { opacity: 0; visibility: hidden; }
+.dots button { display: flex; align-items: center; gap: .6rem; padding: 6px 4px; }
+.dots i { width: 7px; height: 7px; border-radius: 9px; background: currentColor; opacity: .4; transition: height .3s, opacity .3s; }
+.dots span { display: none; font-size: .72rem; letter-spacing: .12em; padding: .15rem .7rem; border-radius: 99px; background: var(--emerald); color: var(--gold-light); border: 1px solid var(--gold); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.dots [aria-current="true"] i { height: 22px; opacity: 1; }
+@media (min-width: 1100px) {
+  .dots { right: 22px; }
+  .dots span { display: block; }
+  .dots [aria-current="true"] span, .dots button:hover span, .dots button:focus-visible span { opacity: 1; }
+}
+.title { width: fit-content; margin-inline: auto; padding: 0 .2em; font-size: clamp(3rem, 8vw, 5.5rem); color: var(--emerald-2); line-height: 1.3; }
+.title::after {
+  content: "✦"; display: block; margin: 0 auto 1.5rem; width: min(260px, 100%);
+  font: 1rem/1 var(--serif); color: var(--gold);
+  background: linear-gradient(var(--gold), var(--gold)) left / 40% 1px no-repeat, linear-gradient(var(--gold), var(--gold)) right / 40% 1px no-repeat;
+}
+.welcome { background: var(--ivory); color: var(--emerald-2); }
+.welcome p { max-width: 62rem; margin: 0 auto; font: italic 500 clamp(1.8rem, 4.2vw, 3.4rem)/1.45 var(--serif); color: var(--emerald-2); }
+.welcome span { transition: opacity .35s; }
+
