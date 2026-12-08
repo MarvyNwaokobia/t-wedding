@@ -48,4 +48,86 @@
   fill("verse", `“${W.verse.text}”`);
   fill("source", W.verse.source);
   fill("dressnote", W.dressCode.note);
+
+  /* ---------- Programme ---------- */
+  const clock = (time) => {
+    const [h, m] = time.split(":").map(Number);
+    return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+  };
+
+  // A little wedding car driving from one venue to the next
+  const road = (from, to) => {
+    const scene = el("section", "road page");
+    scene.dataset.label = "On the way";
+    scene.dataset.dwell = "1";
+    scene.innerHTML = `
+      <span class="sun"></span><span class="cloud"></span><span class="cloud two"></span>
+      <span class="stop from">⛪</span><span class="stop to">🥂</span>
+      <span class="tree a">🌳</span><span class="tree b">🌴</span><span class="tree c">🌷</span>
+      <div class="car">
+        <svg viewBox="0 0 130 66" aria-hidden="true">
+          <path d="M24 46l-16 6M24 46l-19 14" stroke="#5f746b" fill="none"/>
+          <rect x="2" y="48" width="8" height="10" rx="2" fill="#b9b9c2"/><rect x="0" y="56" width="8" height="9" rx="2" fill="#d4d4dc"/>
+          <path d="M24 50V34q0-5 6-6l14-2 10-17q3-5 9-5h24q7 0 11 6l10 17 12 4q6 2 6 8v11z" fill="#fffdf9" stroke="#0b2f26" stroke-width="2.5"/>
+          <path d="M52 26l9-15h12v15zM79 11h8q4 0 7 4l8 11H79z" fill="#cfe6ee" stroke="#0b2f26" stroke-width="2"/>
+          <text x="76" y="37" text-anchor="middle" font-size="6.5" font-weight="600" fill="#0b2f26" font-family="Jost,sans-serif">JUST MARRIED</text>
+          <g class="wheel"><circle cx="48" cy="50" r="11" fill="#0b2f26"/><path d="M48 42v16M40 50h16" stroke="#ecd9a8" stroke-width="2"/></g>
+          <g class="wheel"><circle cx="104" cy="50" r="11" fill="#0b2f26"/><path d="M104 42v16M96 50h16" stroke="#ecd9a8" stroke-width="2"/></g>
+        </svg>
+        <i>♥</i><i>♥</i><i>♥</i>
+      </div>`;
+    const caption = el("p", "road-caption", `Next stop: ${to.venue}`);
+    scene.setAttribute("aria-label", `From ${from.venue} to ${to.venue}`);
+    scene.append(caption);
+    return scene;
+  };
+
+  fill("time", clock(W.parts[0].events[0].time));
+  const rows = [];
+  W.parts.forEach((part, i) => {
+    const block = el("section", i % 2 ? "part page evening" : "part page");
+    block.dataset.label = part.name.replace(/^The /, "");
+    block.dataset.mark = i ? "Party" : "Vows";
+    block.dataset.dwell = "0.6";
+    const map = el("a", "map", "Get directions →");
+    map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${part.venue}, ${part.address}`)}`;
+    map.target = "_blank";
+    map.rel = "noopener";
+    block.append(
+      el("p", "kicker", "Order of Activities"),
+      el("h3", "", part.name),
+      el("p", "place", `${part.venue} · ${part.address}`),
+      map,
+    );
+
+    const list = el("ol", "timeline");
+    part.events.forEach((event) => {
+      const row = el("li", "event");
+      row.dataset.anim = "up";
+      const icon = el("span", "icon");
+      icon.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[event.icon] || ICONS.heart}"/></svg>`;
+      const card = el("div", "card");
+      const time = el("time", "", clock(event.time));
+      time.dateTime = `${W.date}T${event.time}`;
+      card.append(time, el("h4", "", event.title), el("p", "", event.note));
+      row.append(icon, card);
+      row.dataset.anim = list.children.length % 2 ? "right" : "left";
+      list.append(row);
+      rows.push({ row, start: at(event.time), time });
+    });
+    list.append(el("li", "traveller", "♥"));
+    block.append(list);
+    if (i > 0) $(".duo").before(road(W.parts[i - 1], part));
+    $(".duo").before(block);
+  });
+
+  W.dressCode.colours.forEach((colour, i) => {
+    const item = el("li");
+    item.dataset.anim = "zoom";
+    item.style.setProperty("--d", `${i * 0.15}s`);
+    const dot = el("i");
+    dot.style.background = colour.hex;
+    item.append(dot, el("span", "", colour.name));
+    $("#swatches").append(item);
+  });
 })();
