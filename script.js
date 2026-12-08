@@ -394,4 +394,61 @@
     const i = pages.findIndex((page) => page.contains(event.target));
     if (pages[i]?.covered > 0.5) scrollTo(0, starts[i]);
   });
+
+  /* ---------- Reveal on scroll ---------- */
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      watcher.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -2% 0px" });
+  document.querySelectorAll("[data-anim]").forEach((node) => watcher.observe(node));
+
+  /* ---------- Envelope + petals ---------- */
+  const petals = () => {
+    for (let i = 0; i < 12; i++) {
+      const petal = el("i", "petal");
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.scale = String(0.6 + Math.random() * 0.7);
+      petal.style.setProperty("--drift", `${Math.random() * 160 - 80}px`);
+      petal.style.animationDuration = `${9 + Math.random() * 10}s`;
+      petal.style.animationDelay = `${Math.random() * 10}s`;
+      $("#petals").append(petal);
+    }
+  };
+
+  const confetti = () => {
+    const colours = [...W.dressCode.colours.map((c) => c.hex), "#ffffff"];
+    for (let i = 0; i < 70; i++) {
+      const bit = el("i", "confetti");
+      bit.style.background = colours[i % colours.length];
+      bit.style.setProperty("--x", `${Math.random() * 110 - 55}vw`);
+      bit.style.setProperty("--y", `${Math.random() * -55 - 5}vh`);
+      bit.style.setProperty("--r", `${Math.random() * 900 - 450}deg`);
+      bit.style.animationDelay = `${Math.random() * 0.2}s`;
+      $("#petals").append(bit);
+      setTimeout(() => bit.remove(), 3200);
+    }
+  };
+
+  const cover = $("#cover");
+  const main = $("#main");
+  main.inert = true;
+  history.scrollRestoration = "manual";
+  scrollTo(0, 0);
+  document.body.style.overflow = "hidden";
+
+  $("#open").addEventListener("click", () => {
+    cover.classList.add("opening");
+    setTimeout(() => {
+      cover.classList.add("gone");
+      main.inert = false;
+      document.body.style.overflow = "";
+      document.body.classList.add("opened");
+      relayout();
+      confetti();
+      petals();
+    }, still ? 0 : 1600);
+  }, { once: true });
 })();
