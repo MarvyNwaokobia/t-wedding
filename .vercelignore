@@ -2,3 +2,5 @@
 guest-uploads
 dev-server.mjs
 node_modules
+guest-photos
+download-photos.mjs

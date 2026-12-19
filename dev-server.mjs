@@ -1,5 +1,5 @@
 // Preview on your own computer:  node dev-server.mjs  then open http://localhost:4321
-// Guest pictures are kept in the "guest-uploads" folder.
+// Guest pictures are kept in the "guest-uploads" folder, or in Supabase when .env.local has the storage keys.
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -7,23 +7,28 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promise
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { handle } from "./lib/gallery.js";
+import { supabaseStore } from "./lib/supabase-store.js";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const uploads = join(root, "guest-uploads");
 const codeFile = join(root, ".passcode");
 if (!existsSync(codeFile)) writeFileSync(codeFile, randomBytes(5).toString("hex"), { mode: 0o600 });
 process.env.ADMIN_PASSCODE = readFileSync(codeFile, "utf8").trim();
+if (existsSync(join(root, ".env.local"))) process.loadEnvFile(join(root, ".env.local"));
+const online = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY); // true = use the real Supabase storage
 
 const folder = async (name) => {
   await mkdir(join(uploads, name), { recursive: true });
   return join(uploads, name);
 };
-const store = {
+const folderStore = {
   list: async (name) => (await readdir(await folder(name))).map((id) => ({ id, url: `/uploads/${name}/${id}` })),
   save: async (name, id, bytes) => writeFile(join(await folder(name), id), bytes),
   move: async (from, to, id) => rename(join(uploads, from, id), join(await folder(to), id)).catch(() => {}),
   remove: async (name, id) => rm(join(uploads, name, id), { force: true }),
 };
+
+const store = online ? supabaseStore : folderStore;
 
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".jpg": "image/jpeg", ".png": "image/png" };
 const publicFile = /^\/(index\.html|admin\.html|styles\.css|(details|script|upload|admin)\.js|photos\/[\w-]+\.(jpg|png))$/;
@@ -53,4 +58,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end("Not found");
   }
-}).listen(4321, "127.0.0.1", () => console.log("Wedding site: http://localhost:4321"));
+}).listen(4321, "127.0.0.1", () => console.log(`Wedding site: http://localhost:4321 (pictures: ${online ? "Supabase storage" : "guest-uploads folder"})`));
